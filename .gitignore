@@ -1,0 +1,10 @@
+__pycache__/
+*.egg-info/
+.pytest_cache/
+build/
+dist/
+.venv/
+config.toml
+*.csv
+attlog*.dat
+!examples/sample_attlog.dat

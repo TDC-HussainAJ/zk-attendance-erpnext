@@ -1,0 +1,31 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "zk-attendance-erpnext"
+version = "0.1.0"
+description = "Import ZKTeco attlog.dat fingerprint exports into ERPNext Attendance with break-aware working hours."
+readme = "README.md"
+license = "MIT"
+authors = [{ name = "Hussain Alabduljabbar" }]
+requires-python = ">=3.11"
+dependencies = []
+keywords = ["zkteco", "erpnext", "frappe", "attendance", "biometric", "hrms"]
+classifiers = [
+  "Programming Language :: Python :: 3",
+  "Topic :: Office/Business",
+  "Intended Audience :: System Administrators",
+]
+
+[project.optional-dependencies]
+test = ["pytest"]
+
+[project.scripts]
+zk-attendance = "zk_attendance.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]

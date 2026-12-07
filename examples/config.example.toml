@@ -1,0 +1,31 @@
+# zk-attendance config — copy to config.toml and edit.
+
+[erpnext]
+url = "https://erp.example.com"
+# API key/secret come from the environment:
+#   ERPNEXT_API_KEY=...  ERPNEXT_API_SECRET=...
+
+# Device user ID (as enrolled on the ZKTeco terminal) -> ERPNext Employee ID
+[employees]
+"101" = "HR-EMP-00001"
+"102" = "HR-EMP-00002"
+"103" = "HR-EMP-00003"
+"104" = "HR-EMP-00004"
+
+# Device IDs to ignore entirely (test fingers, visitors, people who left)
+skip = []
+
+[policy]
+dedupe_minutes = 3          # taps closer than this are one punch
+break_min_minutes = 20      # a break gap must be at least this long...
+break_max_minutes = 120     # ...and at most this long
+break_window_start = "12:00"
+break_window_end = "15:30"  # break must START in [start, end)
+evening_cutoff = "15:00"    # a last punch before this is not an evening check-out
+half_day_below_hours = 4    # 0 < hours < this -> Half Day
+
+# If the device clock was wrong for a period, shift punches recorded
+# before `until` by `add_minutes` (negative to subtract).
+# [[clock_corrections]]
+# until = "2026-01-15T00:00:00"
+# add_minutes = 240
