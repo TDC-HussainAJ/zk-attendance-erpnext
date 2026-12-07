@@ -12,7 +12,7 @@ Most ZKTeco → ERPNext integrations push raw check-ins and leave you to sort ou
 ## Install
 
 ```bash
-pip install git+https://github.com/<you>/zk-attendance-erpnext
+pip install git+https://github.com/TDC-HussainAJ/zk-attendance-erpnext
 ```
 
 ## Quick start
